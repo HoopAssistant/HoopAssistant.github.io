@@ -293,6 +293,59 @@
   .ig-about{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--black);font-weight:600;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:4px;font-size:.95rem}
   .ig-about svg{color:var(--orange)}
   .ig-about:hover{color:var(--orange)}
+
+  /* anti slop pass: no colour stripes, lists instead of equal card grids */
+  .t-featured,.model-item,.commitment-item,.sp-band,.team-photo,.pack-card,.t-card,.svc-figure{border-left:none!important;border-top-color:transparent}
+  .t-featured{border-top:none!important}
+  .model-item{padding:0!important}
+  .commitment-item{padding:0 28px 0 0!important}
+  /* testimonials: stacked rows, author left, quote right */
+  .testimonios-grid{grid-template-columns:1fr!important;gap:0!important;border-bottom:1px solid var(--mid-gray)}
+  .t-card{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start;background:none!important;padding:30px 0!important;border-top:1px solid var(--mid-gray)!important}
+  .t-card .t-author{order:-1;margin:0!important;padding:0!important;border:none!important}
+  .t-card .t-text{font-size:1.12rem;line-height:1.6;color:var(--black);margin:0}
+  /* steps: plain columns of text */
+  .step{background:none!important;padding:22px 28px 0 0!important;border-top:1px solid var(--mid-gray)}
+  .steps-grid{gap:0 32px!important}
+  /* packages: rows, name left, features right */
+  .pack-grid-3{grid-template-columns:1fr!important;gap:0!important;border-bottom:1px solid var(--mid-gray)}
+  .pack-card{display:grid;grid-template-columns:260px 1fr;column-gap:48px;background:none!important;padding:26px 0!important;border-top:1px solid var(--mid-gray)!important;transform:none!important}
+  .pack-card>*{grid-column:1}
+  .pack-card .pack-features{grid-column:2;grid-row:1/span 6;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin:0}
+  .pack-card .pack-divider{display:none}
+  .pack-name{font-size:1.9rem!important}
+  /* portfolio: list rows */
+  .portfolio-grid{grid-template-columns:1fr!important;gap:0!important;border-bottom:1px solid rgba(255,255,255,.12)}
+  .portfolio-item{aspect-ratio:auto!important;background:none!important;border-top:1px solid rgba(255,255,255,.12);transform:none!important}
+  .portfolio-item:hover{background:rgba(255,255,255,.03)!important}
+  .video-cta-card{display:grid!important;grid-template-columns:300px 1fr auto;gap:32px;align-items:center;text-align:left!important;padding:26px 0!important;background:none!important;border:none!important;height:auto!important;min-height:0!important}
+  .video-cta-title{font-size:1.5rem!important;margin:0!important}
+  .video-cta-desc{margin:0!important;max-width:none!important}
+  .report-card{display:grid!important;grid-template-columns:1fr auto;align-items:center;padding:24px 0!important;background:none!important}
+  .report-card>div:first-child{display:grid;grid-template-columns:300px 1fr;gap:0 32px;align-items:baseline}
+  .report-card .pf-type{grid-column:1;grid-row:2;margin:4px 0 0}
+  .report-card .pf-title{grid-column:1;grid-row:1;font-size:1.5rem}
+  .report-card .pf-sub{grid-column:2;grid-row:1/span 2;margin:0;font-size:.95rem}
+  .report-card::after{content:"PDF ↗";font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;color:var(--orange);font-size:.9rem}
+  .report-bg-num,.report-icon{display:none}
+  @media(max-width:960px){
+    .t-card,.pack-card,.video-cta-card{grid-template-columns:1fr!important;gap:14px!important}
+    .pack-card .pack-features{grid-column:1;grid-row:auto;grid-template-columns:1fr}
+    .report-card>div:first-child{grid-template-columns:1fr}
+    .report-card .pf-sub{grid-column:1;grid-row:auto;margin-top:6px}
+    .commitment-item{padding:0!important}
+    .step{padding-right:0!important}
+  }
+  .video-cta-card::before{display:none!important}
+  .video-cta-btn{background:none!important;color:var(--orange)!important;padding:0!important;border:none!important}
+  .video-cta-btn::after{content:" →"}
+  .video-cta-btn:hover{color:white!important}
+  .pack-note{border-left:none!important;background:none!important;padding:18px 0 0!important;color:var(--gray)!important}
+  .clients-row{gap:0!important;background:none!important;border-top:1px solid var(--mid-gray);border-bottom:1px solid var(--mid-gray)}
+  .client-card{background:none!important;padding:26px 12px 22px!important}
+  .client-card+.client-card{border-left:1px solid var(--mid-gray)}
+  .hero-title{font-size:clamp(2.6rem,5vw,4.4rem)!important}
+  .sp-band-title{font-size:1.4rem!important}
 </style>
 </head>
 <body>
@@ -323,12 +376,11 @@
 <section id="inicio">
   <div class="hero-content">
     <div class="hero-text">
-      <div class="hero-badge" data-es="Scouting y análisis de baloncesto" data-en="Basketball scouting and analysis">Basketball scouting and analysis</div>
       <h1 class="hero-title">
-        <span class="line1" data-es="CONTROLA" data-en="CONTROL">CONTROL</span>
-        <span class="line2" data-es="EL JUEGO" data-en="THE GAME">THE GAME</span>
-        <span class="line3" data-es="ANTES DE QUE" data-en="BEFORE IT">BEFORE IT</span>
-        <span class="line4" data-es="EMPIECE" data-en="STARTS">STARTS</span>
+        <span class="line1" data-es="SCOUTING" data-en="OPPONENT">OPPONENT</span>
+        <span class="line2" data-es="DEL RIVAL" data-en="SCOUTING">SCOUTING</span>
+        <span class="line3" data-es="PARA STAFFS" data-en="FOR BASKETBALL">FOR BASKETBALL</span>
+        <span class="line4" data-es="DE BALONCESTO" data-en="STAFFS">STAFFS</span>
       </h1>
       <p class="hero-sub" data-es="Somos dos entrenadores y analistas. Etiquetamos los partidos de tus rivales y los tuyos, y te entregamos vídeo, informes y datos listos para preparar el siguiente partido." data-en="We are two coaches and analysts. We tag your opponents' games and your own, and deliver video, reports and data ready to prepare the next game.">We are two coaches and analysts. We tag your opponents' games and your own, and deliver video, reports and data ready to prepare the next game.</p>
       <div class="hero-ctas">
@@ -343,7 +395,6 @@
 <!-- CLIENTES & TESTIMONIOS -->
 <section id="testimonios">
   <div class="section-header">
-    <div class="section-tag" data-es="Equipos con los que trabajamos esta temporada" data-en="Teams we work with this season">Teams we work with this season</div>
     <h2 class="section-title" data-es="LO QUE DICEN LOS STAFFS" data-en="WHAT THE STAFFS SAY">WHAT THE STAFFS SAY</h2>
   </div>
   <div class="clients-row">
@@ -394,28 +445,25 @@
 <!-- SERVICE MODEL -->
 <section id="service-model">
   <div class="section-header">
-    <div class="section-tag" data-es="Quién hace el trabajo" data-en="Who does the work">Who does the work</div>
-    <h2 class="section-title" data-es="ANALISTAS REALES. NO SOFTWARE." data-en="REAL ANALYSTS. NOT SOFTWARE.">REAL ANALYSTS. NOT SOFTWARE.</h2>
+    <h2 class="section-title" data-es="ETIQUETAMOS CADA PARTIDO A MANO" data-en="WE TAG EVERY GAME BY HAND">WE TAG EVERY GAME BY HAND</h2>
     <p class="section-desc" data-es="Hoop Assistant no es una app, ni una herramienta de IA, ni un producto de suscripción. Es un servicio hecho por entrenadores que ven cada partido, etiquetan cada posesión y hablan con tu staff cada semana." data-en="Hoop Assistant is not an app, not an AI tool and not a subscription product. It is a service run by coaches who watch every game, tag every possession and talk with your staff every week.">Hoop Assistant is not an app, not an AI tool and not a subscription product. It is a service run by coaches who watch every game, tag every possession and talk with your staff every week.</p>
     <div class="model-not">
       <span data-es="App" data-en="App">App</span><span data-es="Herramienta IA" data-en="AI tool">AI tool</span><span data-es="Producto" data-en="Product">Product</span><span class="yes" data-es="Servicio" data-en="Service">Service</span>
     </div>
   </div>
   <div class="model-grid">
-    <div class="model-item"><div class="model-title" data-es="Vemos cada partido" data-en="We watch every game">We watch every game</div><p class="model-text" data-es="Cada clip lo corta y etiqueta un analista que conoce el juego. Nada se genera de forma automática." data-en="Every clip is cut and tagged by an analyst who knows the game. Nothing is generated automatically.">Every clip is cut and tagged by an analyst who knows the game. Nothing is generated automatically.</p></div>
+    <div class="model-item"><div class="model-title" data-es="Vemos cada partido" data-en="We watch every game">We watch every game</div><p class="model-text" data-es="Cada clip lo corta y etiqueta uno de nosotros, un entrenador que ha visto el partido entero." data-en="Every clip is cut and tagged by one of us, a coach who has watched the full game.">Every clip is cut and tagged by one of us, a coach who has watched the full game.</p></div>
     <div class="model-item" style="transition-delay:.08s"><div class="model-title" data-es="Hablamos con tu staff" data-en="We talk with your staff">We talk with your staff</div><p class="model-text" data-es="Tu analista responde tus preguntas, se adapta a tu sistema y ajusta el trabajo semana a semana." data-en="Your analyst answers your questions, adapts to your system and adjusts the work week by week.">Your analyst answers your questions, adapts to your system and adjusts the work week by week.</p></div>
-    <div class="model-item" style="transition-delay:.16s"><div class="model-title" data-es="Hecho para tu equipo" data-en="Built for your team">Built for your team</div><p class="model-text" data-es="Sin plantillas que se venden a todos. Cada informe se diseña según lo que tu staff necesita para preparar el siguiente partido." data-en="No templates sold to everyone. Every report is designed around what your staff needs to prepare the next game.">No templates sold to everyone. Every report is designed around what your staff needs to prepare the next game.</p></div>
+    <div class="model-item" style="transition-delay:.16s"><div class="model-title" data-es="Hecho para tu equipo" data-en="Built for your team">Built for your team</div><p class="model-text" data-es="Sin plantillas que se venden a todos. Cada informe se diseña según lo que tu staff necesita para preparar el siguiente partido." data-en="Every report is designed around what your staff needs to prepare the next game.">Every report is designed around what your staff needs to prepare the next game.</p></div>
   </div>
 </section>
 <!-- SERVICIOS -->
 <section id="servicios">
   <div class="section-header">
-    <div class="section-tag" data-es="Lo que hacemos" data-en="What we do">What we do</div>
     <h2 class="section-title" data-es="TRES FORMAS DE AYUDAR A TU STAFF" data-en="THREE WAYS WE HELP YOUR STAFF">THREE WAYS WE HELP YOUR STAFF</h2>
   </div>
   <div class="svc-row svc-noimg">
     <div class="svc-text">
-      <div class="svc-tag" data-es="Antes de cada partido" data-en="Before every game">Before every game</div>
       <h3 class="svc-title" data-es="Scouting del rival" data-en="Opponent scouting">Opponent scouting</h3>
       <p class="svc-desc" data-es="Cómo ataca el rival, cómo defiende y a quién hay que parar. Informe escrito, vídeo por sistema y una ficha por jugador." data-en="How the opponent attacks, how it defends and who you need to stop. Written report, video by set and a sheet for every player.">How the opponent attacks, how it defends and who you need to stop. Written report, video by set and a sheet for every player.</p>
       </div>
@@ -428,7 +476,6 @@
   </div>
   <div class="svc-row svc-flip">
     <div class="svc-text">
-      <div class="svc-tag" data-es="Cada semana" data-en="Every week">Every week</div>
       <h3 class="svc-title" data-es="Datos y estadística avanzada" data-en="Data and advanced stats">Data and advanced stats</h3>
       <p class="svc-desc" data-es="Los números de la liga y del equipo convertidos en decisiones: qué funciona, qué quintetos ganan y dónde se pierden puntos." data-en="League and team numbers turned into decisions: what works, which lineups win and where you lose points.">League and team numbers turned into decisions: what works, which lineups win and where you lose points.</p>
       <ul class="svc-list">
@@ -445,7 +492,6 @@
   </div>
   <div class="svc-row ">
     <div class="svc-text">
-      <div class="svc-tag" data-es="Tu propio equipo" data-en="Your own team">Your own team</div>
       <h3 class="svc-title" data-es="Tu equipo y consultoría" data-en="Own team and consulting">Own team and consulting</h3>
       <p class="svc-desc" data-es="Tus partidos etiquetados, revisados y comentados contigo, y ayuda cuando montas la plantilla." data-en="Your games tagged, reviewed and discussed with you, plus help when you build the roster.">Your games tagged, reviewed and discussed with you, plus help when you build the roster.</p>
       <ul class="svc-list">
@@ -465,13 +511,13 @@
 <div class="commitment-strip">
   <div class="commitment-grid">
     <div class="commitment-item">
-      <div class="commitment-text" data-es="<strong>Exclusividad por liga.</strong> Trabajamos con 1 equipo por competición. Nadie en tu liga recibe la misma información." data-en="<strong>Exclusivity per league.</strong> We work with 1 team per competition. No other team in your league gets the same intelligence."><strong>Exclusivity per league.</strong> We work with 1 team per competition. No other team in your league gets the same intelligence.</div>
+      <div class="commitment-text" data-es="<strong>Exclusividad por liga.</strong> Trabajamos con 1 equipo por competición, así ningún rival de tu liga recibe el mismo trabajo." data-en="<strong>Exclusivity per league.</strong> We work with 1 team per competition, so no rival in your league gets the same work."><strong>Exclusivity per league.</strong> We work with 1 team per competition, so no rival in your league gets the same work.</div>
     </div>
     <div class="commitment-item" style="transition-delay:.07s">
       <div class="commitment-text" data-es="<strong>Entrega en 48h</strong> tras el último partido del rival, siempre a tiempo para la preparación." data-en="<strong>Delivered in 48h</strong> after the opponent's last game of the round, always on time for preparation."><strong>Delivered in 48h</strong> after the opponent's last game of the round, always on time for preparation.</div>
     </div>
     <div class="commitment-item" style="transition-delay:.14s">
-      <div class="commitment-text" data-es="<strong>Comunicación directa</strong> con tu analista durante toda la temporada. Sin intermediarios." data-en="<strong>Direct communication</strong> with your analyst throughout the season. No intermediaries."><strong>Direct communication</strong> with your analyst throughout the season. No intermediaries.</div>
+      <div class="commitment-text" data-es="<strong>Comunicación directa</strong> con tu analista durante toda la temporada, por WhatsApp o llamada." data-en="<strong>Direct communication</strong> with your analyst throughout the season, by WhatsApp or call."><strong>Direct communication</strong> with your analyst throughout the season, by WhatsApp or call.</div>
     </div>
     <div class="commitment-item" style="transition-delay:.21s">
       <div class="commitment-text" data-es="<strong>Confidencialidad total.</strong> Todos los informes y datos son exclusivos de tu staff y nunca se comparten." data-en="<strong>Full confidentiality.</strong> All reports and data are exclusive to your staff and never shared."><strong>Full confidentiality.</strong> All reports and data are exclusive to your staff and never shared.</div>
@@ -481,7 +527,6 @@
 <!-- PORTFOLIO -->
 <section id="portfolio">
   <div class="section-header">
-    <div class="section-tag" data-es="Ejemplos reales de trabajo profesional" data-en="Real examples of professional work">Real examples of professional work</div>
     <h2 class="section-title" data-es="<span>PORTFOLIO</span>" data-en="<span>PORTFOLIO</span>"><span>PORTFOLIO</span></h2>
     <p class="section-desc" data-es="Informes y vídeos reales entregados a equipos profesionales. Los vídeos están disponibles bajo solicitud privada." data-en="Real reports and videos delivered to professional teams. Videos available on private request.">Real reports and videos delivered to professional teams. Videos available on private request.</p>
   </div>
@@ -494,7 +539,7 @@
       <div class="video-cta-card">
         
         <div class="video-cta-title" data-es="Players Scouting" data-en="Players Scouting">Players Scouting</div>
-        <div class="video-cta-desc" data-es="Análisis individual por jugador con estadísticas y vídeo. Acceso privado bajo solicitud." data-en="Individual player-by-player analysis with stats and video. Private access on request.">Individual player-by-player analysis with stats and video. Private access on request.</div>
+        <div class="video-cta-desc" data-es="Análisis jugador por jugador con estadística y vídeo. Acceso privado bajo petición." data-en="Player by player analysis with stats and video. Private access on request.">Player by player analysis with stats and video. Private access on request.</div>
         <a href="#contacto" class="video-cta-btn" data-es="Solicitar Acceso" data-en="Request Access">Request Access</a>
       </div>
     </div>
@@ -502,7 +547,7 @@
       <div class="video-cta-card">
         
         <div class="video-cta-title" data-es="Team Scouting · Curado" data-en="Team Scouting · Curated">Team Scouting · Curated</div>
-        <div class="video-cta-desc" data-es="Resumen curado 8-10 min: sistemas, jugadores clave y defensa. Listo para mostrarlo al equipo." data-en="Curated 8-10 min cut: systems, key players and defense. Ready to show directly to the team.">Curated 8-10 min cut: systems, key players and defense. Ready to show directly to the team.</div>
+        <div class="video-cta-desc" data-es="Corte de 8 a 10 min con sistemas, jugadores clave y defensa, listo para enseñar al equipo." data-en="Curated 8 to 10 min cut with systems, key players and defense, ready to show to the team.">Curated 8 to 10 min cut with systems, key players and defense, ready to show to the team.</div>
         <a href="#contacto" class="video-cta-btn" data-es="Solicitar Acceso" data-en="Request Access">Request Access</a>
       </div>
     </div>
@@ -510,7 +555,7 @@
       <div class="video-cta-card">
         
         <div class="video-cta-title" data-es="Team Scouting · Master Cut" data-en="Team Scouting · Master Cut">Team Scouting · Master Cut</div>
-        <div class="video-cta-desc" data-es="Vídeo completo 25-35 min con todas las acciones sin filtrar. Más datos, menos editorial." data-en="Full 25-35 min video with all actions unfiltered. More data, less editorial.">Full 25-35 min video with all actions unfiltered. More data, less editorial.</div>
+        <div class="video-cta-desc" data-es="Vídeo completo de 25 a 35 min con todas las acciones del rival, para staffs que prefieren hacer su propio corte." data-en="Full 25 to 35 min video with every action of the opponent, for staffs who prefer to do their own cut.">Full 25 to 35 min video with every action of the opponent, for staffs who prefer to do their own cut.</div>
         <a href="#contacto" class="video-cta-btn" data-es="Solicitar Acceso" data-en="Request Access">Request Access</a>
       </div>
     </div>
@@ -555,9 +600,8 @@
 <!-- PAQUETES -->
 <section id="paquetes">
   <div class="section-header">
-    <div class="section-tag" data-es="Cómo trabajamos" data-en="How we work">How we work</div>
     <h2 class="section-title" data-es="CADA PROPUESTA SE HACE PARA TU EQUIPO" data-en="EVERY PROPOSAL IS BUILT FOR YOUR TEAM">EVERY PROPOSAL IS BUILT FOR YOUR TEAM</h2>
-    <p class="section-desc" data-es="No tenemos planes cerrados. Empezamos con una llamada, entendemos cómo trabaja tu staff y montamos una propuesta según tu liga, tu calendario y lo que necesitas." data-en="No fixed plans. We start with a call, understand how your staff works and build a proposal around your league, your calendar and what you need.">No fixed plans. We start with a call, understand how your staff works and build a proposal around your league, your calendar and what you need.</p>
+    <p class="section-desc" data-es="Empezamos con una llamada, entendemos cómo trabaja tu staff y montamos una propuesta según tu liga, tu calendario y lo que necesitas." data-en="We start with a call, understand how your staff works and build a proposal around your league, your calendar and what you need.">We start with a call, understand how your staff works and build a proposal around your league, your calendar and what you need.</p>
   </div>
   <div class="steps-grid">
     <div class="step"><div class="step-title" data-es="Llamada" data-en="Call">Call</div><p class="step-text" data-es="20 minutos para entender tu sistema, tu staff y qué necesitas cada semana." data-en="20 minutes to understand your system, your staff and what you need every week.">20 minutes to understand your system, your staff and what you need every week.</p></div>
@@ -641,8 +685,8 @@
         <div style="margin-top:14px;margin-bottom:4px">
           <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:8px" data-es="Formato de vídeo" data-en="Video format">Video format</div>
           <div class="video-toggle">
-            <button class="vt-btn active" onclick="switchVideo(this,'curated')" data-es="Curado (8-10 min)" data-en="Curated (8-10 min)">Curated (8-10 min)</button>
-            <button class="vt-btn" onclick="switchVideo(this,'master')" data-es="Master (25-35 min)" data-en="Master (25-35 min)">Master (25-35 min)</button>
+            <button class="vt-btn active" onclick="switchVideo(this,'curated')" data-es="Curated (8 a 10 min)" data-en="Curated (8 to 10 min)">Curated (8 to 10 min)</button>
+            <button class="vt-btn" onclick="switchVideo(this,'master')" data-es="Master (25 a 35 min)" data-en="Master (25 to 35 min)">Master (25 to 35 min)</button>
           </div>
           <div class="vt-content active" id="vt-curated" data-es="Resumen curado con los sistemas, jugadores clave y análisis defensivo más relevantes. Listo para mostrarlo directamente al equipo." data-en="Curated summary with the most relevant systems, key players and defensive analysis. Ready to show directly to the team.">Curated summary with the most relevant systems, key players and defensive analysis. Ready to show directly to the team.</div>
           <div class="vt-content" id="vt-master" data-es="Vídeo completo (25-35 min) con TODAS las acciones registradas sin filtrar. Más información, menos editorial. Ideal para cuerpos técnicos que prefieren analizar ellos mismos." data-en="Full video (25-35 min) with ALL recorded actions unfiltered. More information, less editorial. Ideal for coaching staffs who prefer to do their own analysis.">Full video (25-35 min) with ALL recorded actions unfiltered. More information, less editorial. Ideal for coaching staffs who prefer to do their own analysis.</div>
@@ -719,8 +763,7 @@
   </div>
 
   <a class="sp-band" href="season-pack/">
-    <span class="sp-band-tag" data-es="Para clubes de Basketligan Dam" data-en="For Basketligan Dam clubs">For Basketligan Dam clubs</span>
-    <span class="sp-band-title" data-es="Season Pack y colaboración gratuita" data-en="Season Pack and free collaboration">Season Pack and free collaboration</span>
+    <span class="sp-band-title" data-es="Season Pack y colaboración gratuita para clubes de Basketligan Dam" data-en="Season Pack and free collaboration for Basketligan Dam clubs">Season Pack and free collaboration for Basketligan Dam clubs</span>
     <span class="sp-band-go" data-es="Ver Season Pack →" data-en="See the Season Pack →">See the Season Pack →</span>
   </a>
 </section>
@@ -728,7 +771,6 @@
 <section id="sobre">
   <div class="about-grid">
     <div>
-      <div class="section-tag" data-es="Nosotros" data-en="About us">About us</div>
       <h2 class="about-tag-line" data-es="CON QUIÉN VAS A TRABAJAR" data-en="WHO YOU WILL WORK WITH">WHO YOU WILL WORK WITH</h2>
       <p class="about-body" data-es="Hoop Assistant nace de algo que vimos en todos los staffs con los que trabajamos: nunca hay tiempo para preparar bien al rival. Nosotros hacemos ese trabajo a mano y lo convertimos en vídeo, informes y números que el staff puede usar esa misma semana." data-en="Hoop Assistant started from something we saw on every staff we worked with: there is never enough time to prepare the opponent properly. We do that work by hand and turn it into video, reports and numbers the staff can use that same week.">Hoop Assistant started from something we saw on every staff we worked with: there is never enough time to prepare the opponent properly. We do that work by hand and turn it into video, reports and numbers the staff can use that same week.</p>
       <p class="about-body" data-es="Esta temporada trabajamos con clubes de Suecia, España y Alemania, desde la SBL Dam hasta la easyCredit BBL." data-en="This season we work with clubs in Sweden, Spain and Germany, from the SBL Dam to the easyCredit BBL.">This season we work with clubs in Sweden, Spain and Germany, from the SBL Dam to the easyCredit BBL.</p>
@@ -762,7 +804,6 @@
 <section id="contacto">
   <div class="contact-grid">
     <div>
-      <div class="section-tag" data-es="Hablemos" data-en="Let's talk">Let's talk</div>
       <h2 class="section-title" data-es="TRABAJA CON NOSOTROS" data-en="WORK WITH US">WORK WITH US</h2>
       <p class="contact-intro" data-es="Cuéntanos en qué liga compites, cómo trabaja tu staff y qué te falta. Te contestamos nosotros mismos, sin bots ni formularios automáticos." data-en="Tell us your league, how your staff works and what you are missing. You will hear back from one of us, not from a bot.">Tell us your league, how your staff works and what you are missing. You will hear back from one of us, not from a bot.</p>
       <div class="contact-detail"><span>hoop.assistant.basketball@gmail.com</span></div>
